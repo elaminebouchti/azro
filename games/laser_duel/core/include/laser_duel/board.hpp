@@ -16,6 +16,7 @@ namespace laser_duel{
     };
 
     class Board{
+        public:
         Board(int cols, int rows);
         static Board from_string(std::string_view text);
         std::string to_string() const;
