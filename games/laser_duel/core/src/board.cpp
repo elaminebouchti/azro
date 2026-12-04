@@ -30,7 +30,7 @@ laser_duel::Board laser_duel::Board::from_string(std::string_view text){
         if(length != new_line_length)  throw std::invalid_argument(std::format("Board : row {} has {} Cells, expected {} ", height, new_line_length, length));
         height++;
     }
-    
+
     Board board(width, height);
     bool correct_char = false;
 
@@ -64,4 +64,28 @@ laser_duel::Board laser_duel::Board::from_string(std::string_view text){
         row++;
     }
     return board;
+}
+
+std::string laser_duel::Board::to_string() const{
+    std::string text;
+    for(int row = 0; row < rows_; ++row){
+        for(int col = 0; col < cols_; ++col){
+            switch(cells_[row * cols_ + col]){
+                case Cell::Empty:
+                    text.push_back('.');
+                    break;
+                case Cell::Wall:
+                    text.push_back('#');
+                    break;
+                case Cell::MirrorSlash:
+                    text.push_back('/');
+                    break;
+                case Cell::MirrorBlackslash:
+                    text.push_back('\\');
+                    break;
+            }
+        }
+        text.push_back('\n');
+    }
+    return text;
 }
