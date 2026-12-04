@@ -36,3 +36,5 @@ jobs:
           cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH=$HOME/sdl3 -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
       - name: Build
         run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
