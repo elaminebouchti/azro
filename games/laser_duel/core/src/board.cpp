@@ -22,12 +22,14 @@ laser_duel::Board laser_duel::Board::from_string(std::string_view text){
     std::size_t length = text.find('\n', start) - start;
     if(length == 0) throw std::invalid_argument("Board: empty board");
     std::string_view line;
-    int width = length;
+    int width = static_cast<int>(length);
     int height = 0;
     while(start < text.size()){
-        start += length + 1;
-        size_t new_line_length = text.find('\n', start) - start;
-        if(length != new_line_length)  throw std::invalid_argument(std::format("Board : row {} has {} Cells, expected {} ", height, new_line_length, length));
+        size_t end = text.find('\n', start);
+        if(end == text.npos) end = text.size();
+        if(end == start + 1) continue;
+        if(length != end - start) throw std::invalid_argument(std::format("Board: row {} has {} cells, expected {} ", height, end - start, length));
+        start = end + 1;
         height++;
     }
 
@@ -37,9 +39,13 @@ laser_duel::Board laser_duel::Board::from_string(std::string_view text){
     start = 0;
     int row = 0;
     while(start < text.size()){
+        size_t end = text.find('\n', start);
+        if(end == text.npos) end = text.size();
+        if(end == start + 1) continue;
+        if(length != end - start) throw std::invalid_argument(std::format("Board: row {} has {} cells, expected {} ", height, end - start, length));
         line = text.substr(start, length);
-        start += length + 1;
-        for(int cols = 0; cols < length; ++cols){
+        start = end + 1;
+        for(int cols = 0; cols < width; ++cols){
             switch(line[cols]){
                 case '#':
                     board.cells_[row * width + cols] = Cell::Wall;
@@ -54,7 +60,7 @@ laser_duel::Board laser_duel::Board::from_string(std::string_view text){
                     correct_char = true;
                     break;
                 case '\\':
-                    board.cells_[row * width + cols] = Cell::MirrorBlackslash;
+                    board.cells_[row * width + cols] = Cell::MirrorBackslash;
                     correct_char = true;
                     break;
             }
@@ -80,7 +86,7 @@ std::string laser_duel::Board::to_string() const{
                 case Cell::MirrorSlash:
                     text.push_back('/');
                     break;
-                case Cell::MirrorBlackslash:
+                case Cell::MirrorBackslash:
                     text.push_back('\\');
                     break;
             }

@@ -7,7 +7,7 @@
 
 namespace laser_duel{
 
-    enum class Cell : std::uint8_t {Empty, Wall, MirrorSlash, MirrorBlackslash};
+    enum class Cell : std::uint8_t {Empty, Wall, MirrorSlash, MirrorBackslash};
 
     struct GridPos{
         int col;
