@@ -89,3 +89,29 @@ std::string laser_duel::Board::to_string() const{
     }
     return text;
 }
+
+int laser_duel::Board::cols() const{
+    return cols_;
+}
+
+int laser_duel::Board::rows() const{
+    return rows_;
+}
+
+bool laser_duel::Board::in_bounds(GridPos p) const{
+    if(0 <= p.col && p.col < cols_ && 0 <= p.row && p.row < rows_) return true;
+    else return false;
+}
+
+size_t laser_duel::Board::index(GridPos p) const{
+    if(!in_bounds(p)) throw std::out_of_range(std::format("Board: position ({}, {}) is out of the board", p.row, p.col));
+    else return p.row * cols_ + p.col;
+}
+
+laser_duel::Cell laser_duel::Board::at(GridPos p) const{
+    return cells_[index(p)];
+}
+
+void laser_duel::Board::set(GridPos p, Cell c){
+    cells_[index(p)] = c;
+}
