@@ -19,19 +19,30 @@ laser_duel::Board::Board(int cols, int rows): cols_(check(cols, "columns")), row
 
 laser_duel::Board laser_duel::Board::from_string(std::string_view text){
     std::size_t start = 0;
-    std::size_t length = text.find('\n', start) - start;
-    if(length == 0) throw std::invalid_argument("Board: empty board");
+    std::size_t length = 0;
+    bool width_known = false;
     std::string_view line;
-    int width = static_cast<int>(length);
     int height = 0;
     while(start < text.size()){
         size_t end = text.find('\n', start);
         if(end == text.npos) end = text.size();
-        if(end == start + 1) continue;
-        if(length != end - start) throw std::invalid_argument(std::format("Board: row {} has {} cells, expected {} ", height, end - start, length));
+        if(end == start ){
+            start = end + 1;
+            continue;
+        }
+
+        if(!width_known){
+            length = end - start;
+            width_known = true;
+        }
+
+        if(length != end - start) throw std::invalid_argument(std::format("Board: row {} has {} cells, expected {}", height, end - start, length));
         start = end + 1;
         height++;
     }
+    if(height == 0) throw std::invalid_argument("Board: empty board");
+    if(length == 0) throw std::invalid_argument("Board: empty board");
+    int width = static_cast<int>(length);
 
     Board board(width, height);
     bool correct_char = false;
@@ -41,8 +52,9 @@ laser_duel::Board laser_duel::Board::from_string(std::string_view text){
     while(start < text.size()){
         size_t end = text.find('\n', start);
         if(end == text.npos) end = text.size();
-        if(end == start + 1) continue;
-        if(length != end - start) throw std::invalid_argument(std::format("Board: row {} has {} cells, expected {} ", height, end - start, length));
+        if(end == start){
+            start = end + 1;
+            continue;}
         line = text.substr(start, length);
         start = end + 1;
         for(int cols = 0; cols < width; ++cols){
