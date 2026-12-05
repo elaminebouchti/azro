@@ -41,7 +41,6 @@ laser_duel::Board laser_duel::Board::from_string(std::string_view text){
         height++;
     }
     if(height == 0) throw std::invalid_argument("Board: empty board");
-    if(length == 0) throw std::invalid_argument("Board: empty board");
     int width = static_cast<int>(length);
 
     Board board(width, height);

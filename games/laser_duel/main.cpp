@@ -23,7 +23,7 @@ namespace{
     constexpr azro::Color Light = {235, 235 , 210};
     constexpr azro::Color Dark = {200, 200, 180};
     constexpr float inset = 10.0f;
-    float CellSize = 100.0f;
+    constexpr float CellSize = 100.0f;
     void draw_board(azro::Renderer& renderer, const laser_duel::Board& board){
         for (int row = 0; row < board.rows(); ++row) {
             for (int col = 0; col < board.cols(); ++col) {
@@ -58,20 +58,20 @@ namespace{
 }
 
 int main(){
-    try {
-    laser_duel::Board board = laser_duel::Board::from_string(Level);
-    azro::Platform platform;
-    azro::Window window("Laser Duel", board.cols() * static_cast<int>(CellSize), board.rows() * static_cast<int>(CellSize));
-    azro::Renderer renderer(board.cols() * static_cast<int>(CellSize), board.rows() * static_cast<int>(CellSize));
-    azro::FrameTimer timer(60);
-    while(!window.should_close()){
-        timer.tick();
-        window.poll_events();
-        window.clear(250, 250, 250);
-        draw_board(renderer, board);
-        renderer.flush();
-        window.present();
-        }
+        try{
+        laser_duel::Board board = laser_duel::Board::from_string(Level);
+        azro::Platform platform;
+        azro::Window window("Laser Duel", board.cols() * static_cast<int>(CellSize), board.rows() * static_cast<int>(CellSize));
+        azro::Renderer renderer(board.cols() * static_cast<int>(CellSize), board.rows() * static_cast<int>(CellSize));
+        azro::FrameTimer timer(60);
+        while(!window.should_close()){
+            timer.tick();
+            window.poll_events();
+            window.clear(250, 250, 250);
+            draw_board(renderer, board);
+            renderer.flush();
+            window.present();
+            }
     } catch (const std::exception& e){
         std::cerr << e.what() << "\n";
         return 1;
