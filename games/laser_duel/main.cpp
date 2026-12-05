@@ -37,7 +37,7 @@ namespace{
                         renderer.draw_rect(cx - 5.0f, cy - 60.0f, 10.0f, 120.0f, {80, 200, 255}, 3.14f / 4.0f);
                         break;
                     case laser_duel::Cell::MirrorBackslash:
-                        renderer.draw_rect(cx - 5.0f, cy - 60.0f, 10.0f, 120.0f, {80, 200, 255}, - 3.14f / 4.0f);
+                        renderer.draw_rect(cx - 5.0f, cy - 60.0f, 10.0f, 120.0f, {80, 200, 255}, -3.14f / 4.0f);
                         break;
                 }
             }
