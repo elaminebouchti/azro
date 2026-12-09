@@ -70,3 +70,7 @@ bool azro::Input::pressed(MouseButton b) const{
     return buttons_[idx(b)].pressed;
 }
 
+azro::MousePos azro::Input::mouse() const{
+    return mouse_;
+}
+
