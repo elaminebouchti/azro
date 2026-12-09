@@ -2,7 +2,7 @@
 
 add_library(azro STATIC src/platform.cpp src/window.cpp src/gl/gl.cpp src/gl/buffer.cpp 
 src/gl/vertexArray.cpp src/gl/shaderProgram.cpp src/renderer.cpp src/frame_timer.cpp
-src/gl/texture.cpp src/input.hpp)
+src/gl/texture.cpp src/input.cpp)
 target_include_directories(azro PUBLIC include)
 target_include_directories(azro PRIVATE src)
 target_compile_features(azro PUBLIC cxx_std_20)

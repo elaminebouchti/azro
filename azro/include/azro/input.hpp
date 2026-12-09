@@ -5,7 +5,7 @@
 
 
 namespace azro{
-    enum class Key : std::uint8_t { Escape, Space, R, UP, DOWN, LEFT, RIGHT, count};
+    enum class Key : std::uint8_t { Escape, Space, R, UP, DOWN, LEFT, RIGHT, Count};
 
     enum class MouseButton : std::uint8_t { Left, Middle, Right, Count };
 
@@ -31,7 +31,7 @@ namespace azro{
 
         static void apply(ButtonState&s, bool is_down);
 
-        std::array<ButtonState, static_cast<std::size_t>(Key::count)> keys_{};
+        std::array<ButtonState, static_cast<std::size_t>(Key::Count)> keys_{};
         std::array<ButtonState, static_cast<std::size_t>(MouseButton::Count)> buttons_{};
         MousePos mouse_{0.0f, 0.0f};  
     }; 
