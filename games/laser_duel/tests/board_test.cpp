@@ -62,7 +62,22 @@ int main(){
     check(throws<std::invalid_argument>([&]{(void)laser_duel::Board(-1, 5);}), " Board(-1, 5) is an invalid argument");
     check(throws<std::invalid_argument>([&]{(void)laser_duel::Board(0, 0);}), " Board(0, 0) is an invalid argument");
 
-    
+    laser_duel::Board c(3, 2);
+    std::optional<laser_duel::GridPos> cell = laser_duel::cell_at(c, 0, 0, 100);
+    check(cell.value().col == 0 && cell.value().row == 0 , "Cell {0, 0}");
+    cell = laser_duel::cell_at(c, 250, 150, 100);
+    check(cell.value().col == 2 && cell.value().row == 1 , "Cell {2, 1}");
+    cell = laser_duel::cell_at(c, 299.9f, 199.9f, 100);
+    check(cell.value().col == 2 && cell.value().row == 1 , "Cell {2, 1}");
+    cell = laser_duel::cell_at(c, 300, 50, 100);
+    check(!cell.has_value(), "outside");
+    cell = laser_duel::cell_at(c, 50, 200, 100);
+    check(!cell.has_value(), "outside");
+    cell = laser_duel::cell_at(c, -0.5, 50, 100);
+    check(!cell.has_value(), "outside");
+    cell = laser_duel::cell_at(c, 50, -30, 100);
+    check(!cell.has_value(), "outside");
+
 
 
     return failures == 0 ? 0 : 1;

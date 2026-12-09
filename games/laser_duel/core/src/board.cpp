@@ -1,6 +1,7 @@
 #include "laser_duel/board.hpp"
 #include <stdexcept>
 #include <format>
+#include <cmath>
 
 namespace{
     int check(int n, const char* what){
@@ -131,4 +132,12 @@ laser_duel::Cell laser_duel::Board::at(GridPos p) const{
 
 void laser_duel::Board::set(GridPos p, Cell c){
     cells_[index(p)] = c;
+}
+
+std::optional<laser_duel::GridPos> laser_duel::cell_at(const laser_duel::Board& board, float x, float y, float cell_size){
+    int col = static_cast<int>(std::floor(x / cell_size));
+    int row = static_cast<int>(std::floor(y / cell_size));
+    if(!board.in_bounds({col, row})) return std::nullopt;
+    std::optional<laser_duel::GridPos> point({col, row});
+    return point;
 }
