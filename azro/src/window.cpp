@@ -3,7 +3,27 @@
 #include <SDL3/SDL.h>
 #include <stdexcept>
 #include <iostream>
+#include <optional>
 
+
+namespace{
+    std::optional<azro::Key> to_key(SDL_Keycode k){
+        if(k == SDLK_ESCAPE) return azro::Key::Escape;
+        if(k == SDLK_SPACE) return azro::Key::Space;
+        if(k == SDLK_R) return azro::Key::R;
+        if(k == SDLK_UP) return azro::Key::Up;
+        if(k == SDLK_DOWN) return azro::Key::Down;
+        if(k == SDLK_LEFT) return azro::Key::Left;
+        if(k == SDLK_RIGHT) return azro::Key::Right;
+        return std::nullopt;
+    }
+    std::optional<azro::MouseButton> to_button(Uint8 b){
+        if(b == SDL_BUTTON_LEFT) return azro::MouseButton::Left;
+        if(b == SDL_BUTTON_RIGHT) return azro::MouseButton::Right;
+        if(b == SDL_BUTTON_MIDDLE) return azro::MouseButton::Middle;
+        return std::nullopt;
+    }
+}
 
 void azro::SDL_WindowDeleter::operator()(SDL_Window* window) const{
     SDL_DestroyWindow(window);
@@ -37,12 +57,26 @@ azro::Window::Window(const std::string& title, int width, int height){
 
 
 void azro::Window::poll_events(){
-    SDL_Event events;
-    while(SDL_PollEvent(&events)){
-        if(events.type == SDL_EVENT_KEY_DOWN){
-            if(events.key.key == SDLK_ESCAPE) quit_requested_ = true;
+    SDL_Event e;
+    input_.begin_frame();
+    while(SDL_PollEvent(&e)){
+        switch(e.type){
+            case SDL_EVENT_QUIT:
+                quit_requested_ = true;
+                break;
+            case SDL_EVENT_KEY_DOWN:
+                if(const auto k = to_key(e.key.key)) input_.key_event(*k, e.key.down);
+                break;
+            case SDL_EVENT_KEY_UP:
+                if(const auto k = to_key(e.key.key)) input_.key_event(*k, e.key.down);
+                break;
+            case SDL_EVENT_MOUSE_MOTION:
+                input_.mouse_move_event(e.motion.x, e.motion.y);
+                break;
+            case SDL_EVENT_MOUSE_BUTTON_DOWN:
+                if(const auto k = to_button(e.button.button)) input_.mouse_button_event(*k, e.button.down, e.button.x, e.button.y);
+                break;
         }
-        if(events.type == SDL_EVENT_QUIT) quit_requested_ = true;
     }
 }
 
