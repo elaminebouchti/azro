@@ -55,6 +55,10 @@ azro::Window::Window(const std::string& title, int width, int height){
     last_time_ = SDL_GetTicks();
 }
 
+const azro::Input& azro::Window::input() const{
+    return input_;
+}
+
 
 void azro::Window::poll_events(){
     SDL_Event e;
