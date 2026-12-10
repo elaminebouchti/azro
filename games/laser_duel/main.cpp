@@ -24,17 +24,43 @@ namespace{
     constexpr azro::Color Dark = {200, 200, 180};
     constexpr float inset = 10.0f;
     constexpr float CellSize = 100.0f;
-    void draw_board(azro::Renderer& renderer, const laser_duel::Board& board){
+
+    laser_duel::Cell next_on_click(laser_duel::Cell cell){
+        switch(cell){
+            case laser_duel::Cell::Wall:
+                break;
+            case laser_duel::Cell::Empty:
+                cell = laser_duel::Cell::MirrorSlash;
+                break;
+            case laser_duel::Cell::MirrorSlash:
+                cell = laser_duel::Cell::MirrorBackslash;
+                break;
+            case laser_duel::Cell::MirrorBackslash:
+                cell = laser_duel::Cell::Empty;
+                break;
+        }
+        return cell;
+    }
+
+    void draw_board(azro::Renderer& renderer, const laser_duel::Board& board, const std::optional<laser_duel::GridPos> hover){
+        azro::Color Hover = {255, 225, 140};
         for (int row = 0; row < board.rows(); ++row) {
             for (int col = 0; col < board.cols(); ++col) {
-                const azro::Color c = (row + col) % 2 == 0 ? Light : Dark;
+                azro::Color c = (row + col) % 2 == 0 ? Light : Dark;
+                if(hover.value().col == col && hover.value().row == row){
                 renderer.draw_rect(static_cast<float>(col) * CellSize,
-                                    static_cast<float>(row) * CellSize,
-                                    CellSize, CellSize, c);
-            }
+                                   static_cast<float>(row) * CellSize,
+                                   CellSize, CellSize, Hover);
+                }
+                else{
+                    renderer.draw_rect(static_cast<float>(col) * CellSize,
+                                       static_cast<float>(row) * CellSize,
+                                       CellSize, CellSize, c);
+                }
+            }   
         }
-        float cx = 0.0f, cy = 0.0f;
 
+        float cx = 0.0f, cy = 0.0f;
         for(int row = 0; row < board.rows(); ++row){
             for(int col = 0; col < board.cols(); ++col){
                 cx = static_cast<float>(col) * CellSize + CellSize / 2;
@@ -57,6 +83,7 @@ namespace{
     }
 }
 
+
 int main(){
         try{
         laser_duel::Board board = laser_duel::Board::from_string(Level);
@@ -67,8 +94,14 @@ int main(){
         while(!window.should_close()){
             timer.tick();
             window.poll_events();
+            const azro::Input& in = window.input();
+            if(in.pressed(azro::Key::Escape)) break;
+            if(in.pressed(azro::Key::R)) board = laser_duel::Board::from_string(Level);
+            const auto hover = laser_duel::cell_at(board, in.mouse().x, in.mouse().y, CellSize);
+            if(in.pressed(azro::Key::Left) && hover.has_value()) board.set(*hover, next_on_click(board.at(*hover)));
+
             window.clear(250, 250, 250);
-            draw_board(renderer, board);
+            draw_board(renderer, board, hover);
             renderer.flush();
             window.present();
             }
