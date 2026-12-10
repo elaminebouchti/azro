@@ -37,8 +37,6 @@ int main(){
         const azro::TextureId f = renderer.load_texture(path.c_str());
         bool paused = false;
         constexpr float MoveSpeed = 300.0f;
-        Vec2 dir;
-        
 
         azro::FrameTimer timer(60);
         while (!window.should_close()) {
@@ -54,23 +52,20 @@ int main(){
             if(!paused){
                 pos.x += vel.x * dt;
                 pos.y += vel.y * dt;
+                
             }
             else{
                 if(in.down(azro::Key::Left)){
-                    dir.x = -1.0f;
-                    pos.x += dir.x * MoveSpeed * dt;
+                    pos.x += -MoveSpeed * dt;
                 }
                 if(in.down(azro::Key::Right)){
-                    dir.x  = 1.0f;
-                    pos.x += dir.x * MoveSpeed * dt;
+                    pos.x += MoveSpeed * dt;
                 }
                 if(in.down(azro::Key::Up)){
-                    dir.y =  -1.0f;
-                    pos.y += dir.y * MoveSpeed * dt;
+                    pos.y += -MoveSpeed * dt;
                 }
                 if(in.down(azro::Key::Down)){
-                    dir.y = 1.0f;
-                    pos.y += dir.y * MoveSpeed * dt;
+                    pos.y += MoveSpeed * dt;
                 }            
             }
 

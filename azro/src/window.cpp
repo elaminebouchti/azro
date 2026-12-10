@@ -68,15 +68,14 @@ void azro::Window::poll_events(){
             case SDL_EVENT_QUIT:
                 quit_requested_ = true;
                 break;
-            case SDL_EVENT_KEY_DOWN:
-                if(const auto k = to_key(e.key.key)) input_.key_event(*k, e.key.down);
-                break;
             case SDL_EVENT_KEY_UP:
+            case SDL_EVENT_KEY_DOWN:
                 if(const auto k = to_key(e.key.key)) input_.key_event(*k, e.key.down);
                 break;
             case SDL_EVENT_MOUSE_MOTION:
                 input_.mouse_move_event(e.motion.x, e.motion.y);
                 break;
+            case SDL_EVENT_MOUSE_BUTTON_UP:
             case SDL_EVENT_MOUSE_BUTTON_DOWN:
                 if(const auto k = to_button(e.button.button)) input_.mouse_button_event(*k, e.button.down, e.button.x, e.button.y);
                 break;

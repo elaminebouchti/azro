@@ -47,7 +47,7 @@ namespace{
         for (int row = 0; row < board.rows(); ++row) {
             for (int col = 0; col < board.cols(); ++col) {
                 azro::Color c = (row + col) % 2 == 0 ? Light : Dark;
-                if(hover.value().col == col && hover.value().row == row){
+                if(hover && *hover == laser_duel::GridPos{col, row}){
                 renderer.draw_rect(static_cast<float>(col) * CellSize,
                                    static_cast<float>(row) * CellSize,
                                    CellSize, CellSize, Hover);
@@ -98,7 +98,7 @@ int main(){
             if(in.pressed(azro::Key::Escape)) break;
             if(in.pressed(azro::Key::R)) board = laser_duel::Board::from_string(Level);
             const auto hover = laser_duel::cell_at(board, in.mouse().x, in.mouse().y, CellSize);
-            if(in.pressed(azro::Key::Left) && hover.has_value()) board.set(*hover, next_on_click(board.at(*hover)));
+            if(in.pressed(azro::MouseButton::Left) && hover.has_value()) board.set(*hover, next_on_click(board.at(*hover)));
 
             window.clear(250, 250, 250);
             draw_board(renderer, board, hover);

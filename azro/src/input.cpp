@@ -63,7 +63,7 @@ bool azro::Input::down(MouseButton b) const{
 }
 
 bool azro::Input::released(MouseButton b) const{
-    return buttons_[idx(b)].down;
+    return buttons_[idx(b)].released;
 }
 
 bool azro::Input::pressed(MouseButton b) const{
