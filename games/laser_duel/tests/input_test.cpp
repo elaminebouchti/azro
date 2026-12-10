@@ -48,7 +48,7 @@ int main(){
     input.key_event(azro::Key::R, false);
     check(!input.down(azro::Key::R), "R is not down");
     check(input.released(azro::Key::R), "R is released");
-    check(input.pressed(azro::Key::R), "R is not pressed");
+    check(input.pressed(azro::Key::R), "R is pressed");
 
     input.begin_frame();
     input.mouse_button_event(azro::MouseButton::Left, true, 250, 50);

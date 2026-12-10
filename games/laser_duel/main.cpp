@@ -22,6 +22,7 @@ constexpr const char* Level = R"(
 namespace{
     constexpr azro::Color Light = {235, 235 , 210};
     constexpr azro::Color Dark = {200, 200, 180};
+    constexpr azro::Color Hover = {255, 225, 140};
     constexpr float inset = 10.0f;
     constexpr float CellSize = 100.0f;
 
@@ -43,7 +44,6 @@ namespace{
     }
 
     void draw_board(azro::Renderer& renderer, const laser_duel::Board& board, const std::optional<laser_duel::GridPos> hover){
-        azro::Color Hover = {255, 225, 140};
         for (int row = 0; row < board.rows(); ++row) {
             for (int col = 0; col < board.cols(); ++col) {
                 azro::Color c = (row + col) % 2 == 0 ? Light : Dark;

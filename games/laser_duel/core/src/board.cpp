@@ -138,6 +138,5 @@ std::optional<laser_duel::GridPos> laser_duel::cell_at(const laser_duel::Board& 
     int col = static_cast<int>(std::floor(x / cell_size));
     int row = static_cast<int>(std::floor(y / cell_size));
     if(!board.in_bounds({col, row})) return std::nullopt;
-    std::optional<laser_duel::GridPos> point({col, row});
-    return point;
+    return GridPos{col, row};
 }
