@@ -55,13 +55,18 @@ int main(){
     check(input.down(azro::MouseButton::Left), "left is down");
     check(input.pressed(azro::MouseButton::Left), "left is pressed");
     check(!input.pressed(azro::MouseButton::Right), "right is not pressed");
-    check(input.mouse().x == 250 && input.mouse().y == 50, "mouse at (250, 0)");
+    check(input.mouse().x == 250 && input.mouse().y == 50, "mouse at (250, 50)");
 
     input.begin_frame();
     input.mouse_move_event(10, 20);
     check(input.down(azro::MouseButton::Left), "Left is still down");
     check(!input.pressed(azro::MouseButton::Left), "Left is not pressed");
     check(input.mouse().x == 10 && input.mouse().y == 20, "mouse at (10, 20)");
+
+    input.begin_frame();
+    input.mouse_button_event(azro::MouseButton::Left, false, 250, 50);
+    check(input.released(azro::MouseButton::Left), "left is released");
+    check(!input.down(azro::MouseButton::Left), "left is not down");
 
     return failures == 0 ? 0 : 1;
 }

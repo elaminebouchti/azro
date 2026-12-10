@@ -8,3 +8,7 @@ target_include_directories(azro PRIVATE src)
 target_compile_features(azro PUBLIC cxx_std_20)
 target_link_libraries(azro PRIVATE SDL3::SDL3)
 target_link_libraries(azro PRIVATE azro_warnings)
+
+add_executable(input_test tests/input_test.cpp)
+target_link_libraries(input_test PRIVATE azro azro_warnings)
+add_test(NAME input_test COMMAND input_test)

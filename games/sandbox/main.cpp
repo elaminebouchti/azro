@@ -52,6 +52,11 @@ int main(){
             if(!paused){
                 pos.x += vel.x * dt;
                 pos.y += vel.y * dt;
+                if (pos.x < 0.0f)      { pos.x = -pos.x;            vel.x = -vel.x; }
+                else if (pos.x > MaxX) { pos.x = 2.0f * MaxX - pos.x; vel.x = -vel.x; }
+
+                if (pos.y < 0.0f)      { pos.y = -pos.y;            vel.y = -vel.y; }
+                else if (pos.y > MaxY) { pos.y = 2.0f * MaxY - pos.y; vel.y = -vel.y; }
             }
             else{
                 if(in.down(azro::Key::Left)){
@@ -67,12 +72,6 @@ int main(){
                     pos.y += MoveSpeed * dt;
                 }            
             }
-            
-            if (pos.x < 0.0f)      { pos.x = -pos.x;            vel.x = -vel.x; }
-            else if (pos.x > MaxX) { pos.x = 2.0f * MaxX - pos.x; vel.x = -vel.x; }
-
-            if (pos.y < 0.0f)      { pos.y = -pos.y;            vel.y = -vel.y; }
-            else if (pos.y > MaxY) { pos.y = 2.0f * MaxY - pos.y; vel.y = -vel.y; }
 
             pos.x = std::fmin(std::fmax(pos.x, 0.0f), MaxX);
             pos.y = std::fmin(std::fmax(pos.y, 0.0f), MaxY);
