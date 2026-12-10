@@ -3,6 +3,7 @@
 #include <string>
 #include <cstdint>
 #include <memory>
+#include "azro/input.hpp"
 
 struct SDL_Window;
 struct SDL_GLContextState;
@@ -26,12 +27,15 @@ namespace azro{
         void poll_events();
         bool should_close()const;
         void clear(std::uint8_t r, std::uint8_t g, std::uint8_t b);
-        void present();   
+        void present();
+        const Input& input() const;
+           
         private:
         std::uint64_t frame_count_ = 0;
         std::uint64_t last_time_ = 0;
         bool quit_requested_ = false;
         std::unique_ptr<SDL_Window, SDL_WindowDeleter> window_;
         std::unique_ptr<SDL_GLContextState, SDL_GLContextStateDeleter> context_;
+        Input input_;
     };
 }

@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include <optional>
 
 
 namespace laser_duel{
@@ -30,7 +31,8 @@ namespace laser_duel{
         int cols_;
         int rows_;
         std::vector<Cell> cells_;
-
     };
+
+    std::optional<GridPos> cell_at(const Board& board, float x, float y, float cell_size);
 }
 

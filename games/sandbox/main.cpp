@@ -35,24 +35,47 @@ int main(){
         Vec2 vel{Speed * std::cos(alpha), Speed * std::sin(alpha)};
         std::string path = std::string(AZRO_ASSETS_DIR) + "f.png";
         const azro::TextureId f = renderer.load_texture(path.c_str());
-        
+        bool paused = false;
+        constexpr float MoveSpeed = 300.0f;
 
         azro::FrameTimer timer(60);
         while (!window.should_close()) {
             const float dt = timer.tick();
             window.poll_events();
+            const azro::Input& in = window.input();
+
+            if(in.pressed(azro::Key::Escape)) break;
+            if(in.pressed(azro::Key::Space)) paused = !paused;
+
             window.clear(250, 250, 250);
-            pos.x += vel.x * dt;
-            pos.y += vel.y * dt;
+            
+            if(!paused){
+                pos.x += vel.x * dt;
+                pos.y += vel.y * dt;
+                if (pos.x < 0.0f)      { pos.x = -pos.x;            vel.x = -vel.x; }
+                else if (pos.x > MaxX) { pos.x = 2.0f * MaxX - pos.x; vel.x = -vel.x; }
 
-            if (pos.x < 0.0f)      { pos.x = -pos.x;            vel.x = -vel.x; }
-            else if (pos.x > MaxX) { pos.x = 2.0f * MaxX - pos.x; vel.x = -vel.x; }
-
-            if (pos.y < 0.0f)      { pos.y = -pos.y;            vel.y = -vel.y; }
-            else if (pos.y > MaxY) { pos.y = 2.0f * MaxY - pos.y; vel.y = -vel.y; }
+                if (pos.y < 0.0f)      { pos.y = -pos.y;            vel.y = -vel.y; }
+                else if (pos.y > MaxY) { pos.y = 2.0f * MaxY - pos.y; vel.y = -vel.y; }
+            }
+            else{
+                if(in.down(azro::Key::Left)){
+                    pos.x += -MoveSpeed * dt;
+                }
+                if(in.down(azro::Key::Right)){
+                    pos.x += MoveSpeed * dt;
+                }
+                if(in.down(azro::Key::Up)){
+                    pos.y += -MoveSpeed * dt;
+                }
+                if(in.down(azro::Key::Down)){
+                    pos.y += MoveSpeed * dt;
+                }            
+            }
 
             pos.x = std::fmin(std::fmax(pos.x, 0.0f), MaxX);
             pos.y = std::fmin(std::fmax(pos.y, 0.0f), MaxY);
+
 
             for (int row = 0; row < 8; row++) {
                 for (int col = 0; col < 8; col++) {
