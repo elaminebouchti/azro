@@ -19,6 +19,8 @@ namespace laser_duel{
     class Board{
         public:
         Board(int cols, int rows);
+        friend bool operator==(const Board&, const Board&) = default;
+
         static Board from_string(std::string_view text);
         std::string to_string() const;
         int cols() const;
@@ -26,6 +28,8 @@ namespace laser_duel{
         bool in_bounds(GridPos p) const;
         Cell at(GridPos p) const;
         void set(GridPos p, Cell c);
+        Cell next_on_click(Cell c);
+
         private:
         std::size_t index(GridPos p) const;
         int cols_;
