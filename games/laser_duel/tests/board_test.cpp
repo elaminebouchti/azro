@@ -78,6 +78,22 @@ int main(){
     cell = laser_duel::cell_at(c, 50, -30, 100);
     check(!cell.has_value(), "outside");
 
+    {
+        laser_duel::Board e(3,2);
+        laser_duel::Board a(3,2);
+        check(e == a, "e = a");
+        e.set({1,1}, laser_duel::Cell::Wall);
+        check(!(e == laser_duel::Board(3, 2)), " a board with one cell is not fresh");
+        check(laser_duel::next_on_click(a.at({1, 1})) == laser_duel::Cell::MirrorSlash, "next on empty Cell /");
+        a.set({1,1}, laser_duel::Cell::MirrorSlash);
+        check(laser_duel::next_on_click(a.at({1, 1})) == laser_duel::Cell::MirrorBackslash, "next of / is \\");
+        a.set({1, 1}, laser_duel::Cell::MirrorBackslash);
+        check(laser_duel::next_on_click(a.at({1,1})) == laser_duel::Cell::Empty, "next of \\ is empty cell");
+        a.set({1,1}, laser_duel::Cell::Wall);
+        check(a.at({1,1}) == laser_duel::Cell::Wall, "next of Wall is Wall");
+
+    }
+
 
 
     return failures == 0 ? 0 : 1;

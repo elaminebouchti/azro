@@ -1,4 +1,5 @@
 #include "laser_duel/commands.hpp"
+#include <utility>
 
 
 laser_duel::SetCell::SetCell(laser_duel::GridPos pos, laser_duel::Cell after): pos_(pos), after_(after){}

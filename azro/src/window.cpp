@@ -15,6 +15,9 @@ namespace{
         if(k == SDLK_DOWN) return azro::Key::Down;
         if(k == SDLK_LEFT) return azro::Key::Left;
         if(k == SDLK_RIGHT) return azro::Key::Right;
+        if(k == SDLK_LCTRL || k == SDLK_RCTRL) return azro::Key::Ctrl;
+        if(k == SDLK_Y) return azro::Key::Y;
+        if(k == SDLK_Z) return azro::Key::Z;
         return std::nullopt;
     }
     std::optional<azro::MouseButton> to_button(Uint8 b){

@@ -1,4 +1,5 @@
 #include "laser_duel/board.hpp"
+#include "laser_duel/history.hpp"
 #include <azro/window.hpp>
 #include <azro/renderer.hpp>
 #include <azro/platform.hpp>
@@ -25,23 +26,6 @@ namespace{
     constexpr azro::Color Hover = {255, 225, 140};
     constexpr float inset = 10.0f;
     constexpr float CellSize = 100.0f;
-
-    laser_duel::Cell next_on_click(laser_duel::Cell cell){
-        switch(cell){
-            case laser_duel::Cell::Wall:
-                break;
-            case laser_duel::Cell::Empty:
-                cell = laser_duel::Cell::MirrorSlash;
-                break;
-            case laser_duel::Cell::MirrorSlash:
-                cell = laser_duel::Cell::MirrorBackslash;
-                break;
-            case laser_duel::Cell::MirrorBackslash:
-                cell = laser_duel::Cell::Empty;
-                break;
-        }
-        return cell;
-    }
 
     void draw_board(azro::Renderer& renderer, const laser_duel::Board& board, const std::optional<laser_duel::GridPos> hover){
         for (int row = 0; row < board.rows(); ++row) {
@@ -90,16 +74,28 @@ int main(){
         azro::Platform platform;
         azro::Window window("Laser Duel", board.cols() * static_cast<int>(CellSize), board.rows() * static_cast<int>(CellSize));
         azro::Renderer renderer(board.cols() * static_cast<int>(CellSize), board.rows() * static_cast<int>(CellSize));
+
+        laser_duel::History history;
         azro::FrameTimer timer(60);
         while(!window.should_close()){
             timer.tick();
             window.poll_events();
             const azro::Input& in = window.input();
-            if(in.pressed(azro::Key::Escape)) break;
-            if(in.pressed(azro::Key::R)) board = laser_duel::Board::from_string(Level);
-            const auto hover = laser_duel::cell_at(board, in.mouse().x, in.mouse().y, CellSize);
-            if(in.pressed(azro::MouseButton::Left) && hover.has_value()) board.set(*hover, next_on_click(board.at(*hover)));
 
+            const bool ctrl = in.down(azro::Key::Ctrl);
+            if(ctrl && in.pressed(azro::Key::Z)) history.undo(board);
+            if(ctrl && in.pressed(azro::Key::Y)) history.redo(board);
+
+            if(in.pressed(azro::Key::Escape)) break;
+            if(in.pressed(azro::Key::R)){
+                laser_duel::Board fresh = laser_duel::Board::from_string(Level);
+                if(fresh != board) history.execute(std::make_unique<laser_duel::ResetBoard>(std::move(fresh)), board);
+            }
+            const auto hover = laser_duel::cell_at(board, in.mouse().x, in.mouse().y, CellSize);
+            if(hover){
+                const laser_duel::Cell next = laser_duel::next_on_click(board.at(*hover));
+                if(next != board.at(*hover) && in.pressed(azro::MouseButton::Left)) history.execute(std::make_unique<laser_duel::SetCell>(*hover, next), board);               
+            }
             window.clear(250, 250, 250);
             draw_board(renderer, board, hover);
             renderer.flush();

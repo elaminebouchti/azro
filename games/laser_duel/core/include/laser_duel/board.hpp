@@ -28,7 +28,6 @@ namespace laser_duel{
         bool in_bounds(GridPos p) const;
         Cell at(GridPos p) const;
         void set(GridPos p, Cell c);
-        Cell next_on_click(Cell c);
 
         private:
         std::size_t index(GridPos p) const;
@@ -37,6 +36,7 @@ namespace laser_duel{
         std::vector<Cell> cells_;
     };
 
+    Cell next_on_click(Cell c);
     std::optional<GridPos> cell_at(const Board& board, float x, float y, float cell_size);
 }
 
