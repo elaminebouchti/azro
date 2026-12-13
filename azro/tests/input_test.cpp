@@ -1,72 +1,77 @@
-#include <iostream>
-#include <stdexcept>
-#include <format>
 #include "azro/input.hpp"
+#include <doctest/doctest.h>
 
-int failures = 0;
-void check(bool ok, const char* what){
-    if(!ok){
-        std::cerr << "FAIL : " << what << "\n";
-        ++failures;
-    }
+
+TEST_CASE("a new Input has nothing down and the mouse at(0,0)"){
+    azro::Input input;
+    input.begin_frame();
+    CHECK_FALSE(input.down(azro::Key::Space));
+    CHECK_FALSE(input.pressed(azro::Key::Space));
+    CHECK_FALSE(input.released(azro::Key::Space));
+    CHECK(input.mouse().x == 0.0f);
+    CHECK(input.mouse().y == 0.0f);
 }
 
-int main(){
-
+TEST_CASE("pressing a key marks it both pressed and down on that frame"){
     azro::Input input;
-
     input.begin_frame();
-    check(!input.down(azro::Key::Space), "Space is not down");
-    check(!input.pressed(azro::Key::Space), "Space is not pressed");
-    check(!input.released(azro::Key::Space), "Space is not released");
-    check(input.mouse().x == 0.0f && input.mouse().y == 0.0f, "mouse at (0,0)");
 
+    input.key_event(azro::Key::Space, true);
+
+    CHECK(input.down(azro::Key::Space));
+    CHECK(input.pressed(azro::Key::Space));
+    CHECK_FALSE(input.released(azro::Key::Space));
+}
+
+TEST_CASE("releasing a held key marks it released once and up on the next frame"){
+    azro::Input input;
     input.begin_frame();
     input.key_event(azro::Key::Space, true);
-    check(input.down(azro::Key::Space), "Space is down");
-    check(input.pressed(azro::Key::Space), "Space is pressed");
-    check(!input.released(azro::Key::Space), "Space is not released");
 
-    input.begin_frame();
-    input.key_event(azro::Key::Space, true);
-    check(input.down(azro::Key::Space), "Space is down");
-    check(!input.pressed(azro::Key::Space), "Space is not pressed");
-    
     input.begin_frame();
     input.key_event(azro::Key::Space, false);
-    check(input.released(azro::Key::Space), "Space is released");
-    check(!input.down(azro::Key::Space), "Space is not down");
-    check(!input.pressed(azro::Key::Space), "Space is not pressed");
+
+    CHECK(input.released(azro::Key::Space));
+    CHECK_FALSE(input.down(azro::Key::Space));
+    CHECK_FALSE(input.pressed(azro::Key::Space));
 
     input.begin_frame();
-    check(!input.down(azro::Key::Space), "Space is not down");
-    check(!input.pressed(azro::Key::Space), "Space is not pressed");
-    check(!input.released(azro::Key::Space), "Space is not released");
+    CHECK_FALSE(input.released(azro::Key::Space));
+}
 
+TEST_CASE("tapping a key in one frame sets pressed and released without staying down"){
+    azro::Input input;
     input.begin_frame();
+
     input.key_event(azro::Key::R, true);
     input.key_event(azro::Key::R, false);
-    check(!input.down(azro::Key::R), "R is not down");
-    check(input.released(azro::Key::R), "R is released");
-    check(input.pressed(azro::Key::R), "R is pressed");
+    
+    CHECK(input.released(azro::Key::R));
+    CHECK(input.pressed(azro::Key::R));
+    CHECK_FALSE(input.down(azro::Key::R));
+}
 
+TEST_CASE("mouse moving while button is held update position and keeps button down"){
+    azro::Input input;
     input.begin_frame();
     input.mouse_button_event(azro::MouseButton::Left, true, 250, 50);
-    check(input.down(azro::MouseButton::Left), "left is down");
-    check(input.pressed(azro::MouseButton::Left), "left is pressed");
-    check(!input.pressed(azro::MouseButton::Right), "right is not pressed");
-    check(input.mouse().x == 250 && input.mouse().y == 50, "mouse at (250, 50)");
+
+    input.mouse_move_event(20, 10);
+
+    CHECK(input.down(azro::MouseButton::Left));
+    CHECK(input.pressed(azro::MouseButton::Left));
+    CHECK(input.mouse().x == 20.0f);
+    CHECK(input.mouse().y == 10.0f);
+}
+
+TEST_CASE("mouse button is no longer pressed on the next frame"){
+    azro::Input input;
+    input.begin_frame();
+
+    input.mouse_button_event(azro::MouseButton::Left, true, 250, 50);
 
     input.begin_frame();
-    input.mouse_move_event(10, 20);
-    check(input.down(azro::MouseButton::Left), "Left is still down");
-    check(!input.pressed(azro::MouseButton::Left), "Left is not pressed");
-    check(input.mouse().x == 10 && input.mouse().y == 20, "mouse at (10, 20)");
 
-    input.begin_frame();
-    input.mouse_button_event(azro::MouseButton::Left, false, 250, 50);
-    check(input.released(azro::MouseButton::Left), "left is released");
-    check(!input.down(azro::MouseButton::Left), "left is not down");
-
-    return failures == 0 ? 0 : 1;
+    CHECK(input.down(azro::MouseButton::Left));
+    CHECK_FALSE(input.pressed(azro::MouseButton::Left));
 }

@@ -12,3 +12,6 @@ target_link_libraries(azro PRIVATE azro_warnings)
 add_executable(input_test tests/input_test.cpp)
 target_link_libraries(input_test PRIVATE azro azro_warnings)
 add_test(NAME input_test COMMAND input_test)
+
+target_link_libraries(input_test PRIVATE azro azro_warnings doctest::doctest_with_main)
+
