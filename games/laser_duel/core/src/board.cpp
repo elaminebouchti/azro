@@ -140,3 +140,21 @@ std::optional<laser_duel::GridPos> laser_duel::cell_at(const laser_duel::Board& 
     if(!board.in_bounds({col, row})) return std::nullopt;
     return GridPos{col, row};
 }
+
+
+laser_duel::Cell laser_duel::next_on_click(laser_duel::Cell c){
+    switch(c){
+        case laser_duel::Cell::Wall:
+            break;
+        case laser_duel::Cell::Empty:
+            c = laser_duel::Cell::MirrorSlash;
+            break;
+        case laser_duel::Cell::MirrorSlash:
+            c = laser_duel::Cell::MirrorBackslash;
+            break;
+        case laser_duel::Cell::MirrorBackslash:
+            c = laser_duel::Cell::Empty;
+            break;
+    }
+    return c;
+}

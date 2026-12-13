@@ -5,7 +5,7 @@
 
 
 namespace azro{
-    enum class Key : std::uint8_t { Escape, Space, R, Up, Down, Left, Right, Count};
+    enum class Key : std::uint8_t { Escape, Space, R, Up, Down, Left, Right, Ctrl, Z, Y,  Count};
 
     enum class MouseButton : std::uint8_t { Left, Middle, Right, Count };
 
