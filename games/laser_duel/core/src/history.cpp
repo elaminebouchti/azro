@@ -26,13 +26,11 @@ bool laser_duel::History::redo(laser_duel::Board& board){
 }
 
 bool laser_duel::History::can_redo() const{
-    if(redo_.empty()) return false;
-    return true;
+    return !redo_.empty();
 }
 
 bool laser_duel::History::can_undo() const{
-    if(undo_.empty()) return false;
-    return true;
+    return !undo_.empty();
 }
 
 std::size_t laser_duel::History::undo_count() const{

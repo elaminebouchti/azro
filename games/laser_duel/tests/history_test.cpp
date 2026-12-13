@@ -44,10 +44,10 @@ int main(){
         history.execute(std::make_unique<laser_duel::SetCell>(laser_duel::GridPos(0, 0), laser_duel::Cell::Wall), b);
         history.execute(std::make_unique<laser_duel::SetCell>(laser_duel::GridPos(1, 0), laser_duel::Cell::Wall), b);
         history.undo(b);
-        check(b.at({1,0}) == laser_duel::Cell::Empty, "cell (1,0) is empty");
+        check(b.at({1,0}) == laser_duel::Cell::Empty, "undo restore empty");
         check(b.at({0,0}) == laser_duel::Cell::Wall, "cell (0,0) is still Wall");
         history.undo(b);
-        history.undo(b);
+        check(!history.undo(b), "undo on empty history return false");
         check(b == laser_duel::Board(3,2), "b is fresh");
     }
 
@@ -74,7 +74,7 @@ int main(){
         check(b == edited, "back to previous b");
         history.undo(b);
         history.undo(b);
-        check(b == laser_duel::Board(3,2), "b is reseted manuelly again");
+        check(b == laser_duel::Board(3,2), "two more undos give a fresh board");
     }
 
 
