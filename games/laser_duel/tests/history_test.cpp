@@ -60,7 +60,7 @@ TEST_CASE("a new command clears redo"){
     CHECK(b.at({1, 1}) == laser_duel::Cell::Wall);
 }
 
-TEST_CASE("ResetBoard can be undone, and the plcaements before it too"){
+TEST_CASE("ResetBoard can be undone, and the placements before it too"){
     laser_duel::Board b(3, 2);
     laser_duel::History history;
 

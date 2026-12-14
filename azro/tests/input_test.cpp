@@ -2,7 +2,7 @@
 #include <doctest/doctest.h>
 
 
-TEST_CASE("a new Input has nothing down and the mouse at(0,0)"){
+TEST_CASE("a new Input has nothing down and the mouse at (0,0)"){
     azro::Input input;
     input.begin_frame();
     CHECK_FALSE(input.down(azro::Key::Space));

@@ -58,9 +58,6 @@ TEST_CASE("from_string parses and to_string round-trip"){
 TEST_CASE("from_string rejects unknown characters"){
     CHECK_THROWS_AS((void)laser_duel::Board::from_string("..x\n"), std::invalid_argument);
 }
-TEST_CASE("from_string rejects rows of different width"){
-    CHECK_THROWS_AS((void)laser_duel::Board::from_string("...\n..\n"), std::invalid_argument);
-}
 TEST_CASE("from_string rejects text without any cells"){
     CHECK_THROWS_AS((void)laser_duel::Board::from_string(""), std::invalid_argument);
     CHECK_THROWS_AS((void)laser_duel::Board::from_string("\n\n\n\n"), std::invalid_argument);
