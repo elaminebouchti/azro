@@ -66,6 +66,11 @@ TEST_CASE("from_string rejects text without any cells"){
     CHECK_THROWS_AS((void)laser_duel::Board::from_string("\n\n\n\n"), std::invalid_argument);
 }
 
+TEST_CASE("from_string rejects rows of different width"){
+    CHECK_THROWS_AS((void)laser_duel::Board::from_string("...\n..\n"), std::invalid_argument);
+    CHECK_THROWS_AS((void)laser_duel::Board::from_string("..\n...\n"), std::invalid_argument);
+}
+
 
 TEST_CASE("number of rows and column must be > 0"){
     CHECK_THROWS_AS((void)laser_duel::Board(-1, 5), std::invalid_argument);
