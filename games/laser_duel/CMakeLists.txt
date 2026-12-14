@@ -11,7 +11,7 @@ target_link_libraries(board_test PRIVATE laser_duel_core azro_warnings doctest::
 add_test(NAME board_test COMMAND board_test)
 
 add_executable(history_test tests/history_test.cpp)
-target_link_libraries(history_test PRIVATE laser_duel_core azro_warnings)
+target_link_libraries(history_test PRIVATE laser_duel_core azro_warnings doctest::doctest_with_main)
 add_test(NAME history_test COMMAND history_test)
 
 
