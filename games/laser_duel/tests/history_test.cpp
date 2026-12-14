@@ -2,22 +2,21 @@
 #include <doctest/doctest.h>
 
 TEST_CASE("one executed SetCell"){
-        laser_duel::Board b(3, 2);
-        laser_duel::History history;
-
-        history.execute(std::make_unique<laser_duel::SetCell>(laser_duel::GridPos{2, 1}, laser_duel::Cell::MirrorBackslash), b);
-
-        SUBCASE("undo clears the cell"){
-            CHECK(history.undo(b));
-            CHECK(b.at({2, 1}) == laser_duel::Cell::Empty);
-        }
-
-        SUBCASE("redo after undo sets it again"){
-            history.undo(b);
-            CHECK(history.redo(b));
-            CHECK(b.at({2, 1}) == laser_duel::Cell::MirrorBackslash);
-        }
+    laser_duel::Board b(3, 2);
+    laser_duel::History history;
+    history.execute(std::make_unique<laser_duel::SetCell>(laser_duel::GridPos{2, 1}, laser_duel::Cell::MirrorBackslash), b);
+    
+    SUBCASE("undo clears the cell"){
+        CHECK(history.undo(b));
+        CHECK(b.at({2, 1}) == laser_duel::Cell::Empty);
     }
+
+    SUBCASE("redo after undo sets it again"){
+        history.undo(b);
+        CHECK(history.redo(b));
+        CHECK(b.at({2, 1}) == laser_duel::Cell::MirrorBackslash);
+    }
+}
 
 TEST_CASE("undo restores the previous value, not Empty"){
     laser_duel::Board b(3, 2);
@@ -48,7 +47,7 @@ TEST_CASE("undo return false on empty history and only return the previous value
     CHECK(b == laser_duel::Board(3, 2));
 }
 
-TEST_CASE("only undone commands can be redone"){
+TEST_CASE("a new command clears redo"){
     laser_duel::Board b(3, 2);
     laser_duel::History history;
 
@@ -61,7 +60,7 @@ TEST_CASE("only undone commands can be redone"){
     CHECK(b.at({1, 1}) == laser_duel::Cell::Wall);
 }
 
-TEST_CASE(""){
+TEST_CASE("ResetBoard can be undone, and the plcaements before it too"){
     laser_duel::Board b(3, 2);
     laser_duel::History history;
 

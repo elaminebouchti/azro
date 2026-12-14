@@ -75,3 +75,33 @@ TEST_CASE("mouse button is no longer pressed on the next frame"){
     CHECK(input.down(azro::MouseButton::Left));
     CHECK_FALSE(input.pressed(azro::MouseButton::Left));
 }
+
+TEST_CASE("holding a key with OS key repeat counts as one press"){
+    azro::Input input;
+    input.begin_frame();
+    input.key_event(azro::Key::Space, true);
+    input.begin_frame();
+    input.key_event(azro::Key::Space, true);      
+    CHECK(input.down(azro::Key::Space));
+    CHECK_FALSE(input.pressed(azro::Key::Space));
+}
+
+TEST_CASE("a click stores its position without any motion event"){
+    azro::Input input;
+    input.begin_frame();
+    input.mouse_button_event(azro::MouseButton::Left, true, 250, 50);
+    CHECK(input.pressed(azro::MouseButton::Left));
+    CHECK_FALSE(input.pressed(azro::MouseButton::Right));
+    CHECK(input.mouse().x == 250.0f);
+    CHECK(input.mouse().y == 50.0f);
+}
+
+TEST_CASE("releasing the mouse button marks it released and not down"){
+    azro::Input input;
+    input.begin_frame();
+    input.mouse_button_event(azro::MouseButton::Left, true, 250, 50);
+    input.begin_frame();
+    input.mouse_button_event(azro::MouseButton::Left, false, 250, 50);
+    CHECK(input.released(azro::MouseButton::Left));
+    CHECK_FALSE(input.down(azro::MouseButton::Left));
+}
